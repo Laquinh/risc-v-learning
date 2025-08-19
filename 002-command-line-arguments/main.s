@@ -1,3 +1,8 @@
+.equ SYSCALL_WRITE, 64
+.equ SYSCALL_EXIT, 93
+
+.equ FILE_DESCRIPTOR_STDOUT, 1
+
 	.text
 	.global _start
 
@@ -21,20 +26,20 @@ _start:
 	call _length
 	mv t0, a0
 
-	li a0, 1
+	li a0, FILE_DESCRIPTOR_STDOUT
 	ld a1, 8(sp)
 	mv a2, t0
-	li a7, 64
+	li a7, SYSCALL_WRITE
 	ecall
 
-	li a0, 1
+	li a0, FILE_DESCRIPTOR_STDOUT
 	la a1, newline
 	li a2, 1
-	li a7, 64
+	li a7, SYSCALL_WRITE
 	ecall
 
 	li a0, 0
-	li a7, 93
+	li a7, SYSCALL_EXIT
 	ecall
 
 	.data
